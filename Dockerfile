@@ -4,6 +4,6 @@ FROM nginx:alpine
 COPY default.conf.template /etc/nginx/templates/default.conf.template
 
 # Copy the static website files
-COPY index.html style.css script.js /usr/share/nginx/html/
+COPY index.html style.css script.js calculations.js /usr/share/nginx/html/
 
 EXPOSE 8080

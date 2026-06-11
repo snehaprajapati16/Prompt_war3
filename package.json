@@ -1,0 +1,18 @@
+{
+  "name": "prompt_war3",
+  "version": "1.0.0",
+  "description": "CarbonWise sustainability platform web application",
+  "main": "script.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "carbon",
+    "footprint",
+    "calculator",
+    "sustainability",
+    "green"
+  ],
+  "author": "",
+  "license": "ISC"
+}

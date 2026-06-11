@@ -41,36 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. CARBON CALCULATOR ENGINE
     // ----------------------------------------------------------------------
     
-    // Carbon emission factors (kg CO2 per unit)
-    const COEFFICIENTS = {
-        carFuel: {
-            petrol: 0.170, // kg CO2 per km
-            diesel: 0.171,
-            hybrid: 0.101,
-            electric: 0.047,
-            none: 0
-        },
-        publicTransport: 0.035, // kg CO2 per km (bus/train average)
-        electricity: 0.385,    // kg CO2 per kWh unit
-        diet: {
-            'heavy-meat': 2900, // kg CO2 per year
-            mixed: 1700,
-            vegetarian: 1100,
-            vegan: 700
-        },
-        shopping: {
-            package: 4.5,     // kg CO2 per package
-            clothing: 15.0    // kg CO2 per apparel item
-        },
-        waste: {
-            bag: 8.0,         // kg CO2 per 30L bag weekly (annualized)
-            recycling: {
-                never: 1.0,
-                sometimes: 0.75, // 25% reduction
-                always: 0.40     // 60% reduction
-            }
-        }
-    };
+    // Carbon emission factors from the Calculations engine
+    const COEFFICIENTS = Calculations.COEFFICIENTS;
 
     // DOM Elements for Calculator
     const formSteps = document.querySelectorAll('.form-step-content');
@@ -219,57 +191,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const wasteBags = parseFloat(document.getElementById('waste-level').value) || 0;
         const recyclingFreq = document.querySelector('input[name="recycling-frequency"]:checked')?.value || 'never';
 
-        // Calculation Math
-        
-        // 1. Transportation Emissions (kg CO2 / year)
-        const carCoeff = COEFFICIENTS.carFuel[fuelType];
-        const carEmissions = carUsage * 52 * carCoeff;
-        const publicEmissions = publicTransport * 52 * COEFFICIENTS.publicTransport;
-        const transportTotal = carEmissions + publicEmissions;
-
-        // 2. Home Energy (kg CO2 / year)
-        // Let's assume input units are roughly equivalent to $ or average energy consumption.
-        // e.g. 1 unit = 5 kWh. Monthly Electricity = units * 5 * 12.
-        const electricityKwh = electricity * 5 * 12;
-        const baseEnergyEmissions = electricityKwh * COEFFICIENTS.electricity;
-        const energyTotal = baseEnergyEmissions * (1 - (renewablePercent / 100));
-
-        // 3. Food Habits (kg CO2 / year)
-        const foodTotal = COEFFICIENTS.diet[dietType];
-
-        // 4. Shopping Habits (kg CO2 / year)
-        const onlineEmissions = onlinePurchases * 12 * COEFFICIENTS.shopping.package;
-        const clothingEmissions = clothingPurchases * 12 * COEFFICIENTS.shopping.clothing;
-        const shoppingTotal = onlineEmissions + clothingEmissions;
-
-        // 5. Waste Management (kg CO2 / year)
-        const baseWasteEmissions = wasteBags * 52 * COEFFICIENTS.waste.bag;
-        const recycleMultiplier = COEFFICIENTS.waste.recycling[recyclingFreq];
-        const wasteTotal = baseWasteEmissions * recycleMultiplier;
-
-        // Grand Totals (kg CO2 / year)
-        const totalAnnualKg = transportTotal + energyTotal + foodTotal + shoppingTotal + wasteTotal;
-        const totalAnnualTons = totalAnnualKg / 1000;
-        const totalMonthlyKg = totalAnnualKg / 12;
-
-        // Carbon Score Calibration (0 to 100 - Higher is cleaner)
-        // Target emissions is around 2,000 kg (Global goal). Maximum emissions can reach 25,000 kg.
-        const carbonScore = Math.max(0, Math.min(100, Math.round(100 - (totalAnnualKg / 200))));
-
-        // Impact Rating determine
-        let ratingText = "Moderate";
-        let ratingClass = "rating-medium";
-        let ratingIndicator = "🟡 Moderate Impact";
-
-        if (carbonScore >= 75) {
-            ratingText = "Low";
-            ratingClass = "rating-low";
-            ratingIndicator = "🟢 Low Impact";
-        } else if (carbonScore < 45) {
-            ratingText = "High";
-            ratingClass = "rating-high";
-            ratingIndicator = "🔴 High Impact";
-        }
+        // Delegate calculations to emissions engine
+        const results = Calculations.calculateAll({
+            carUsage,
+            fuelType,
+            publicTransport,
+            electricity,
+            renewablePercent,
+            dietType,
+            onlinePurchases,
+            clothingPurchases,
+            wasteBags,
+            recyclingFreq
+        });
 
         // --- UPDATE DYNAMIC VIEWS ---
         
@@ -279,25 +213,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const liveAnnualCo2El = document.getElementById('live-annual-co2');
         const liveRatingBadge = document.getElementById('live-rating-badge');
 
-        if (liveScoreEl) liveScoreEl.textContent = carbonScore;
-        if (liveMonthlyCo2El) liveMonthlyCo2El.textContent = Math.round(totalMonthlyKg) + ' kg';
-        if (liveAnnualCo2El) liveAnnualCo2El.textContent = totalAnnualTons.toFixed(1) + ' tons';
+        if (liveScoreEl) liveScoreEl.textContent = results.score;
+        if (liveMonthlyCo2El) liveMonthlyCo2El.textContent = results.monthlyKg + ' kg';
+        if (liveAnnualCo2El) liveAnnualCo2El.textContent = results.annualTons.toFixed(1) + ' tons';
         if (liveRatingBadge) {
-            liveRatingBadge.className = `rating-badge ${ratingClass}`;
-            liveRatingBadge.textContent = ratingText + ' Impact';
+            liveRatingBadge.className = `rating-badge ${results.ratingClass}`;
+            liveRatingBadge.textContent = results.ratingText + ' Impact';
         }
 
         // Update Gauge Ring dashoffset
-        // Circumference = 2 * Math.PI * 50 = 314.16
         const gaugeCircle = document.querySelector('.gauge-fill');
         if (gaugeCircle) {
             const circumference = 314.16;
-            const offset = circumference - (carbonScore / 100) * circumference;
+            const offset = circumference - (results.score / 100) * circumference;
             gaugeCircle.style.strokeDashoffset = offset;
+            
             // Color grading for gauge
-            if (carbonScore >= 75) {
+            if (results.score >= 75) {
                 gaugeCircle.style.stroke = 'var(--primary-green)';
-            } else if (carbonScore >= 45) {
+            } else if (results.score >= 45) {
                 gaugeCircle.style.stroke = 'var(--accent-color)';
             } else {
                 gaugeCircle.style.stroke = '#EF4444';
@@ -307,18 +241,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // If locked/final submit, populate dashboard data & store locally
         if (isFinalSubmit) {
             const reportData = {
-                score: carbonScore,
-                monthlyKg: Math.round(totalMonthlyKg),
-                annualTons: parseFloat(totalAnnualTons.toFixed(1)),
-                ratingText: ratingText,
-                ratingIndicator: ratingIndicator,
-                categories: {
-                    transport: Math.round(transportTotal),
-                    energy: Math.round(energyTotal),
-                    food: Math.round(foodTotal),
-                    shopping: Math.round(shoppingTotal),
-                    waste: Math.round(wasteTotal)
-                },
+                score: results.score,
+                monthlyKg: results.monthlyKg,
+                annualTons: results.annualTons,
+                ratingText: results.ratingText,
+                ratingIndicator: results.ratingIndicator,
+                categories: results.categories,
                 inputs: {
                     carUsage, fuelType, publicTransport, electricity, renewablePercent,
                     dietType, onlinePurchases, clothingPurchases, wasteBags, recyclingFreq
@@ -415,13 +343,13 @@ document.addEventListener('DOMContentLoaded', () => {
             
             if (data.score >= 75) {
                 ratingTextEl.classList.add('text-green');
-                ratingBadgeContainer.innerHTML = '🟢 Optimal range';
+                ratingBadgeContainer.textContent = '🟢 Optimal range';
             } else if (data.score >= 45) {
                 ratingTextEl.style.color = 'var(--accent-color)';
-                ratingBadgeContainer.innerHTML = '🟡 Moderate range';
+                ratingBadgeContainer.textContent = '🟡 Moderate range';
             } else {
                 ratingTextEl.style.color = '#EF4444';
-                ratingBadgeContainer.innerHTML = '🔴 High warning range';
+                ratingBadgeContainer.textContent = '🔴 High warning range';
             }
         }
 
@@ -460,8 +388,22 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         // Clear existing slices & legend
-        svgDonut.innerHTML = '<circle cx="50" cy="50" r="38" fill="transparent" stroke="var(--bg-card)" stroke-width="12"></circle>';
-        legendContainer.innerHTML = '';
+        while (svgDonut.firstChild) {
+            svgDonut.removeChild(svgDonut.firstChild);
+        }
+        
+        const bgCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        bgCircle.setAttribute('cx', '50');
+        bgCircle.setAttribute('cy', '50');
+        bgCircle.setAttribute('r', '38');
+        bgCircle.setAttribute('fill', 'transparent');
+        bgCircle.setAttribute('stroke', 'var(--bg-card)');
+        bgCircle.setAttribute('stroke-width', '12');
+        svgDonut.appendChild(bgCircle);
+
+        while (legendContainer.firstChild) {
+            legendContainer.removeChild(legendContainer.firstChild);
+        }
 
         // Calculate and draw slices
         let accumulatedAngle = 0;
@@ -497,11 +439,22 @@ document.addEventListener('DOMContentLoaded', () => {
             // Draw Legend Row item
             const legendRow = document.createElement('div');
             legendRow.className = 'legend-item';
-            legendRow.innerHTML = `
-                <span class="legend-dot" style="background-color: ${config.color}"></span>
-                <span class="legend-label">${config.icon} ${config.label}</span>
-                <span class="legend-val">${Math.round(value)} kg (${Math.round(slicePercent * 100)}%)</span>
-            `;
+            
+            const dot = document.createElement('span');
+            dot.className = 'legend-dot';
+            dot.style.backgroundColor = config.color;
+
+            const label = document.createElement('span');
+            label.className = 'legend-label';
+            label.textContent = `${config.icon} ${config.label}`;
+
+            const val = document.createElement('span');
+            val.className = 'legend-val';
+            val.textContent = `${Math.round(value)} kg (${Math.round(slicePercent * 100)}%)`;
+
+            legendRow.appendChild(dot);
+            legendRow.appendChild(label);
+            legendRow.appendChild(val);
             legendContainer.appendChild(legendRow);
 
             accumulatedAngle += slicePercent * 360;
@@ -517,7 +470,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const container = document.getElementById('recommendations-container');
         if (!container) return;
 
-        container.innerHTML = '';
+        while (container.firstChild) {
+            container.removeChild(container.firstChild);
+        }
 
         // Standard Advice Library based on impact
         const recommendationsDb = {
@@ -564,11 +519,12 @@ document.addEventListener('DOMContentLoaded', () => {
             .filter(item => item[1] > 0); // only values > 0
 
         if (sortedCats.length === 0) {
-            container.innerHTML = `
-                <div class="empty-rec-state text-center">
-                    <p>No major emission categories identified. Complete the calculator to get custom recommendations!</p>
-                </div>
-            `;
+            const emptyDiv = document.createElement('div');
+            emptyDiv.className = 'empty-rec-state text-center';
+            const emptyText = document.createElement('p');
+            emptyText.textContent = 'No major emission categories identified. Complete the calculator to get custom recommendations!';
+            emptyDiv.appendChild(emptyText);
+            container.appendChild(emptyDiv);
             return;
         }
 
@@ -579,17 +535,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const card = document.createElement('div');
             card.className = `rec-card glass-panel animate-reveal ${idx === 0 ? 'rec-high-impact' : 'rec-med-impact'}`;
-            card.innerHTML = `
-                <div class="rec-card-header">
-                    <span class="rec-category-icon">${data.icon}</span>
-                    <h4>${data.title}</h4>
-                    <span class="rec-badge" style="background: ${idx === 0 ? 'rgba(239, 68, 68, 0.12); color: #EF4444' : 'rgba(34, 197, 94, 0.12); color: var(--primary-green)'}">
-                        ${idx === 0 ? 'Top Action' : 'Recommendation'}
-                    </span>
-                </div>
-                <p>${data.desc}</p>
-                <span class="rec-points">🎯 +${data.points} Sustainability Points potential</span>
-            `;
+            
+            const header = document.createElement('div');
+            header.className = 'rec-card-header';
+
+            const categoryIcon = document.createElement('span');
+            categoryIcon.className = 'rec-category-icon';
+            categoryIcon.textContent = data.icon;
+
+            const h4 = document.createElement('h4');
+            h4.textContent = data.title;
+
+            const badge = document.createElement('span');
+            badge.className = 'rec-badge';
+            if (idx === 0) {
+                badge.style.background = 'rgba(239, 68, 68, 0.12)';
+                badge.style.color = '#EF4444';
+                badge.textContent = 'Top Action';
+            } else {
+                badge.style.background = 'rgba(34, 197, 94, 0.12)';
+                badge.style.color = 'var(--primary-green)';
+                badge.textContent = 'Recommendation';
+            }
+
+            header.appendChild(categoryIcon);
+            header.appendChild(h4);
+            header.appendChild(badge);
+
+            const p = document.createElement('p');
+            p.textContent = data.desc;
+
+            const pointsSpan = document.createElement('span');
+            pointsSpan.className = 'rec-points';
+            pointsSpan.textContent = `🎯 +${data.points} Sustainability Points potential`;
+
+            card.appendChild(header);
+            card.appendChild(p);
+            card.appendChild(pointsSpan);
 
             container.appendChild(card);
             
@@ -621,7 +603,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize/Draw standard badge placeholder icons in the panel
     function setupBadgeShowcase() {
         if (!badgeContainer) return;
-        badgeContainer.innerHTML = '';
+        while (badgeContainer.firstChild) {
+            badgeContainer.removeChild(badgeContainer.firstChild);
+        }
         
         const badgesDef = [
             { id: 'starter', icon: '🌱', title: 'Eco Starter Badge (1 Challenge Completed)' },
@@ -633,7 +617,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const badgeEl = document.createElement('div');
             badgeEl.className = 'badge-icon';
             badgeEl.id = `badge-${b.id}`;
-            badgeEl.innerHTML = b.icon;
+            badgeEl.textContent = b.icon;
             badgeEl.title = b.title;
             badgeContainer.appendChild(badgeEl);
         });
@@ -968,10 +952,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (type === 'warning') icon = '⚠️';
         if (type === 'error') icon = '❌';
 
-        toast.innerHTML = `
-            <span class="toast-icon">${icon}</span>
-            <span class="toast-message">${message}</span>
-        `;
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'toast-icon';
+        iconSpan.textContent = icon;
+
+        const messageSpan = document.createElement('span');
+        messageSpan.className = 'toast-message';
+        messageSpan.textContent = message;
+
+        toast.appendChild(iconSpan);
+        toast.appendChild(messageSpan);
         toastContainer.appendChild(toast);
 
         // Remove toast from DOM after animations complete
