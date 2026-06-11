@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonWise - Track Your Carbon Footprint, Build a Greener Future</title>
+    <meta name="description" content="Calculate, track, and reduce your carbon footprint. Interactive carbon footprint calculator, personalized eco-friendly tips, and sustainability challenges.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Early Script to load correct theme and avoid FOUC -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('carbonwise-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="glass-nav" id="header">
+        <div class="nav-container">
+            <a href="#hero" class="logo" id="nav-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                    <path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10A10 10 0 0 0 12 2z"/>
+                    <path d="M12 6a6 6 0 0 0-6 6c0 3.314 2.686 6 6 6s6-2.686 6-6a6 6 0 0 0-6-6z" class="leaf-pulse"/>
+                    <path d="M12 8v8"/>
+                    <path d="M8 12h8"/>
+                </svg>
+                <span>Carbon<span class="highlight">Wise</span></span>
+            </a>
+            <nav class="nav-links" id="nav-menu">
+                <a href="#calculator" class="nav-link">Calculator</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#challenges" class="nav-link">Challenges</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+                <!-- Sign In / Logged In State Container -->
+                <button id="nav-login-btn" class="btn btn-secondary login-btn-nav">Sign In</button>
+                
+                <div id="nav-user-profile" class="user-profile-nav" style="display: none;">
+                    <div class="user-avatar-wrapper">
+                        <span class="user-avatar">🌱</span>
+                    </div>
+                    <span id="nav-user-name" class="user-name-text">green_warrior</span>
+                    <button id="nav-logout-btn" class="btn btn-secondary logout-btn-nav" title="Sign Out">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark/light mode">
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </button>
+                <button class="mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="badge-tag">🌱 Join the Green Movement</span>
+                <h1 class="hero-title">Track Your Carbon Footprint. <br><span class="gradient-text">Build a Greener Future.</span></h1>
+                <p class="hero-subheadline">Understand your environmental impact and discover simple actions that help reduce emissions every day.</p>
+                <div class="hero-buttons">
+                    <a href="#calculator" class="btn btn-primary">Calculate My Footprint</a>
+                    <a href="#education" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="earth-container">
+                    <div class="glow-ring"></div>
+                    <div class="floating-icons">
+                        <div class="float-icon float-icon-1" title="Energy Saving">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg>
+                        </div>
+                        <div class="float-icon float-icon-2" title="Forest Offsetting">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7H5l7 7ZM12 13l5-5H7l5 5ZM12 7l3-3H9l3 3ZM12 19v3"/></svg>
+                        </div>
+                        <div class="float-icon float-icon-3" title="Recycling">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V7a5 5 0 0 1 5-5h0a5 5 0 0 1 5 5v4"/><path d="M12 2v20M5 12h14"/></svg>
+                        </div>
+                        <div class="float-icon float-icon-4" title="Water Conservation">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
+                        </div>
+                    </div>
+                    <!-- Earth Illustration SVG -->
+                    <svg viewBox="0 0 200 200" class="earth-svg">
+                        <defs>
+                            <radialGradient id="oceanGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#1E293B" />
+                                <stop offset="70%" stop-color="#0F172A" />
+                                <stop offset="100%" stop-color="#020617" />
+                            </radialGradient>
+                            <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#22C55E" />
+                                <stop offset="100%" stop-color="#15803D" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="100" cy="100" r="85" fill="url(#oceanGrad)" stroke="#334155" stroke-width="1.5" />
+                        <!-- Simplified continents/leaves styled as Earth lands -->
+                        <path d="M50 80c10-25 40-30 60-15 10 7 20 5 25-10 5-15 30-10 20 15-5 12-20 20-30 12-15-10-35 5-30 25 3 10-10 25-25 15-10-7-25-10-20-42Z" fill="url(#landGrad)" opacity="0.85" />
+                        <path d="M80 135c15-5 25 15 35 5 12-12-5-30 15-32 12-1 20 15 10 25-8 8-3 20-15 25-15 5-35-5-45-23Z" fill="url(#landGrad)" opacity="0.8" />
+                        <path d="M120 50c5-10 15-8 20 0s0 15-10 12-15-2-10-12Z" fill="url(#landGrad)" opacity="0.9" />
+                        <circle cx="100" cy="100" r="85" fill="none" stroke="#22C55E" stroke-width="2" stroke-dasharray="10 15" class="rotating-ring" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <a href="#calculator" class="scroll-indicator" aria-label="Scroll down">
+            <span>Scroll to Calculate</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- Carbon Footprint Calculator -->
+    <section id="calculator" class="section calc-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Interactive Assessment</span>
+                <h2 class="section-title">Calculate Your Environmental Impact</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="calc-grid">
+                <!-- Calculator Inputs Panel -->
+                <div class="calc-card glass-panel animate-reveal">
+                    <form id="footprint-form" onsubmit="event.preventDefault();">
+                        <!-- Step Navigation Indicator -->
+                        <div class="form-steps">
+                            <button type="button" class="step-dot active" data-step="1" title="Transportation">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                            </button>
+                            <button type="button" class="step-dot" data-step="2" title="Home Energy">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                            </button>
+                            <button type="button" class="step-dot" data-step="3" title="Food Habits">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </button>
+                            <button type="button" class="step-dot" data-step="4" title="Shopping">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M17 17H6.3C5.7 17 5.2 16.5 5 16L3 6h18l-2 9.5a1.5 1.5 0 0 1-1.5 1.5zM3 3h2l2.5 11"/></svg>
+                            </button>
+                            <button type="button" class="step-dot" data-step="5" title="Waste Management">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- Step 1: Transportation -->
+                        <div class="form-step-content active" data-step="1">
+                            <h3 class="step-title">Transportation Emissions</h3>
+                            <p class="step-desc">How do you commute on a weekly basis?</p>
+                            
+                            <div class="input-group">
+                                <label for="car-usage">Weekly Car Driving (km)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="car-usage" min="0" max="1000" value="150" class="input-slider">
+                                    <span class="slider-value"><span id="val-car-usage">150</span> km</span>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="fuel-type">Primary Car Fuel Type</label>
+                                <div class="custom-select-wrapper">
+                                    <select id="fuel-type" class="form-input">
+                                        <option value="petrol">Petrol / Gasoline</option>
+                                        <option value="diesel">Diesel</option>
+                                        <option value="hybrid">Hybrid</option>
+                                        <option value="electric">Electric (EV)</option>
+                                        <option value="none">I do not drive a car</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="public-transport">Weekly Public Transport (km)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="public-transport" min="0" max="500" value="40" class="input-slider">
+                                    <span class="slider-value"><span id="val-public-transport">40</span> km</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Home Energy -->
+                        <div class="form-step-content" data-step="2">
+                            <h3 class="step-title">Household Energy Consumption</h3>
+                            <p class="step-desc">Help us gauge your utility footprint.</p>
+
+                            <div class="input-group">
+                                <label for="electricity-usage">Monthly Electricity Bill ($ or kWh equiv.)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="electricity-usage" min="0" max="500" value="120" class="input-slider">
+                                    <span class="slider-value"><span id="val-electricity-usage">120</span> units</span>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Percentage Renewable Energy Source</label>
+                                <div class="radio-card-grid">
+                                    <label class="radio-card">
+                                        <input type="radio" name="renewable-percent" value="0" checked>
+                                        <span class="radio-card-content">
+                                            <span class="radio-title">0%</span>
+                                            <span class="radio-desc">Standard Grid</span>
+                                        </span>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="renewable-percent" value="50">
+                                        <span class="radio-card-content">
+                                            <span class="radio-title">50%</span>
+                                            <span class="radio-desc">Partial Solar/Wind</span>
+                                        </span>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="renewable-percent" value="100">
+                                        <span class="radio-card-content">
+                                            <span class="radio-title">100%</span>
+                                            <span class="radio-desc">Fully Clean Energy</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Food Habits -->
+                        <div class="form-step-content" data-step="3">
+                            <h3 class="step-title">Diet & Food Habits</h3>
+                            <p class="step-desc">Agriculture accounts for significant global emissions.</p>
+
+                            <div class="input-group">
+                                <label>Primary Dietary Preference</label>
+                                <div class="select-cards">
+                                    <label class="diet-card">
+                                        <input type="radio" name="diet-type" value="heavy-meat" checked>
+                                        <div class="diet-card-content">
+                                            <span class="diet-emoji">🥩</span>
+                                            <span class="diet-label">Heavy Meat</span>
+                                            <span class="diet-sub text-muted">Frequent red meat</span>
+                                        </div>
+                                    </label>
+                                    <label class="diet-card">
+                                        <input type="radio" name="diet-type" value="mixed">
+                                        <div class="diet-card-content">
+                                            <span class="diet-emoji">🍗</span>
+                                            <span class="diet-label">Mixed Diet</span>
+                                            <span class="diet-sub text-muted">Balanced meat/plants</span>
+                                        </div>
+                                    </label>
+                                    <label class="diet-card">
+                                        <input type="radio" name="diet-type" value="vegetarian">
+                                        <div class="diet-card-content">
+                                            <span class="diet-emoji">🥦</span>
+                                            <span class="diet-label">Vegetarian</span>
+                                            <span class="diet-sub text-muted">No meat, includes dairy</span>
+                                        </div>
+                                    </label>
+                                    <label class="diet-card">
+                                        <input type="radio" name="diet-type" value="vegan">
+                                        <div class="diet-card-content">
+                                            <span class="diet-emoji">🌱</span>
+                                            <span class="diet-label">Vegan</span>
+                                            <span class="diet-sub text-muted">100% plant-based</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Shopping Habits -->
+                        <div class="form-step-content" data-step="4">
+                            <h3 class="step-title">Shopping & Consumption</h3>
+                            <p class="step-desc">Manufacturing and delivery emissions add up.</p>
+
+                            <div class="input-group">
+                                <label for="online-purchases">Monthly Online Deliveries (Packages)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="online-purchases" min="0" max="30" value="5" class="input-slider">
+                                    <span class="slider-value"><span id="val-online-purchases">5</span> items</span>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="clothing-purchases">Monthly Clothing/Apparel Purchases</label>
+                                <div class="slider-container">
+                                    <input type="range" id="clothing-purchases" min="0" max="15" value="2" class="input-slider">
+                                    <span class="slider-value"><span id="val-clothing-purchases">2</span> items</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Waste Management -->
+                        <div class="form-step-content" data-step="5">
+                            <h3 class="step-title">Waste & Recycling</h3>
+                            <p class="step-desc">Landfill decay creates massive methane quantities.</p>
+
+                            <div class="input-group">
+                                <label for="waste-level">Weekly Trash Bag Count (Standard 30L)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="waste-level" min="1" max="10" value="3" class="input-slider">
+                                    <span class="slider-value"><span id="val-waste-level">3</span> bags</span>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>How regularly do you recycle plastic, paper, and metal?</label>
+                                <div class="radio-card-grid">
+                                    <label class="radio-card">
+                                        <input type="radio" name="recycling-frequency" value="never" checked>
+                                        <span class="radio-card-content">
+                                            <span class="radio-title">Never</span>
+                                            <span class="radio-desc">Everything goes to waste</span>
+                                        </span>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="recycling-frequency" value="sometimes">
+                                        <span class="radio-card-content">
+                                            <span class="radio-title">Sometimes</span>
+                                            <span class="radio-desc">Recycle when easy</span>
+                                        </span>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="recycling-frequency" value="always">
+                                        <span class="radio-card-content">
+                                            <span class="radio-title">Always</span>
+                                            <span class="radio-desc">Strict source separation</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Controls -->
+                        <div class="form-navigation">
+                            <button type="button" id="btn-prev" class="btn btn-secondary" disabled>Back</button>
+                            <button type="button" id="btn-next" class="btn btn-primary">Next</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Instant Estimate Card -->
+                <div class="calc-sidebar-card glass-panel animate-reveal delay-1">
+                    <div class="sidebar-header">
+                        <h3>Real-time Estimate</h3>
+                        <span class="live-indicator"><span class="pulse-dot"></span> LIVE</span>
+                    </div>
+                    <div class="gauge-display">
+                        <svg class="gauge-svg" viewBox="0 0 120 120">
+                            <circle class="gauge-track" cx="60" cy="60" r="50"></circle>
+                            <circle class="gauge-fill" cx="60" cy="60" r="50" style="stroke-dasharray: 314.16; stroke-dashoffset: 314.16;"></circle>
+                        </svg>
+                        <div class="gauge-text">
+                            <span class="gauge-num" id="live-score">--</span>
+                            <span class="gauge-label">Score</span>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-metrics">
+                        <div class="sidebar-metric-row">
+                            <span>Monthly CO₂ Estimate</span>
+                            <strong id="live-monthly-co2">-- kg</strong>
+                        </div>
+                        <div class="sidebar-metric-row">
+                            <span>Annual CO₂ Forecast</span>
+                            <strong id="live-annual-co2">-- tons</strong>
+                        </div>
+                        <div class="sidebar-metric-row">
+                            <span>Rating Status</span>
+                            <span id="live-rating-badge" class="rating-badge rating-low">Calculating</span>
+                        </div>
+                    </div>
+                    <p class="sidebar-tip">💡 Complete all 5 steps to lock in your score and unlock custom challenges!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Dashboard -->
+    <section id="dashboard" class="section dashboard-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Insights & Analytics</span>
+                <h2 class="section-title">Your Sustainability Dashboard</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="dashboard-stats-grid">
+                <div class="stat-card glass-panel animate-reveal">
+                    <div class="stat-icon-wrapper score-bg">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Eco Score</span>
+                        <h3 class="stat-value" id="dash-score">0</h3>
+                        <span class="stat-sub">Higher is cleaner</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel animate-reveal delay-1">
+                    <div class="stat-icon-wrapper monthly-bg">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10H3M21 6H3M21 14H3M21 18H3"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Monthly CO₂</span>
+                        <h3 class="stat-value"><span id="dash-monthly-co2">0.0</span> <span class="unit">kg</span></h3>
+                        <span class="stat-sub">Current monthly rate</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel animate-reveal delay-2">
+                    <div class="stat-icon-wrapper annual-bg">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Annual Forecast</span>
+                        <h3 class="stat-value"><span id="dash-annual-co2">0.0</span> <span class="unit">tons</span></h3>
+                        <span class="stat-sub">Yearly projected carbon</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel animate-reveal delay-3">
+                    <div class="stat-icon-wrapper status-bg">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Climate Impact</span>
+                        <h3 class="stat-value text-green" id="dash-rating-text">Low</h3>
+                        <span class="stat-sub" id="dash-rating-badge-container">🟢 Optimal range</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Container -->
+            <div class="dashboard-charts-grid">
+                <!-- SVG Category Breakdown Donut Chart -->
+                <div class="chart-card glass-panel animate-reveal">
+                    <h3>Emissions Breakdown (CO₂ Share)</h3>
+                    <div class="chart-container">
+                        <div class="donut-chart-wrapper">
+                            <svg class="donut-chart-svg" viewBox="0 0 100 100" id="svg-donut">
+                                <!-- Dynamic slices inserted via Javascript -->
+                                <circle cx="50" cy="50" r="38" fill="transparent" stroke="var(--bg-card)" stroke-width="12"></circle>
+                            </svg>
+                            <div class="donut-center-label">
+                                <span id="donut-total-val">0</span>
+                                <span class="lbl">kg Total</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend" id="donut-legend">
+                            <!-- Dynamic Legend Elements -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Bar Chart for Comparative Stats -->
+                <div class="chart-card glass-panel animate-reveal delay-1">
+                    <h3>Your Footprint vs. Country Averages</h3>
+                    <div class="bar-chart-container" id="bar-chart-wrapper">
+                        <!-- Custom styled CSS/HTML bar charts for maximum responsiveness and control -->
+                        <div class="bar-row">
+                            <span class="bar-label">You (Estimated)</span>
+                            <div class="bar-wrapper">
+                                <div class="bar-fill you-bar" id="bar-you" style="width: 0%;"></div>
+                                <span class="bar-val" id="bar-val-you">0.0 tons</span>
+                            </div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Global Target</span>
+                            <div class="bar-wrapper">
+                                <div class="bar-fill target-bar" style="width: 15%;"></div>
+                                <span class="bar-val">2.0 tons</span>
+                            </div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">UK Average</span>
+                            <div class="bar-wrapper">
+                                <div class="bar-fill normal-bar" style="width: 45%;"></div>
+                                <span class="bar-val">6.5 tons</span>
+                            </div>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">USA Average</span>
+                            <div class="bar-wrapper">
+                                <div class="bar-fill danger-bar" style="width: 100%;"></div>
+                                <span class="bar-val">15.5 tons</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personalized Recommendations -->
+    <section id="recommendations" class="section recommendations-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Actionable Advice</span>
+                <h2 class="section-title">Personalized Reduction Plan</h2>
+                <p class="section-desc">Based on your calculator results, we suggest targeting these specific adjustments to maximize your score:</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Rec Cards Container -->
+            <div class="rec-grid" id="recommendations-container">
+                <!-- Generated dynamically by script.js -->
+                <div class="empty-rec-state text-center">
+                    <p>Please complete the calculator to view custom actions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Challenges -->
+    <section id="challenges" class="section challenges-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Gamified Climate Action</span>
+                <h2 class="section-title">Sustainability Challenges</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Gamification Metrics -->
+            <div class="challenges-status-panel glass-panel animate-reveal">
+                <div class="status-top">
+                    <div>
+                        <h3>My Performance Level</h3>
+                        <p class="points-tracker">⭐ <span id="points-total">0</span> Sustainability Points</p>
+                    </div>
+                    <div class="badge-showcase" id="badge-container">
+                        <!-- Badges unlocked show here -->
+                    </div>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <span>Overall Challenges Completion</span>
+                        <strong id="challenges-pct">0%</strong>
+                    </div>
+                    <div class="progress-track-bg">
+                        <div class="progress-track-fill" id="challenges-progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenges Grid -->
+            <div class="challenges-grid">
+                <!-- Challenge 1 -->
+                <div class="challenge-card glass-panel animate-reveal" data-id="car-free">
+                    <div class="challenge-header">
+                        <div class="challenge-icon-box">🚗</div>
+                        <span class="challenge-points">+50 Pts</span>
+                    </div>
+                    <h4>No Car Day</h4>
+                    <p>Avoid driving your personal combustion vehicle for an entire day. Walk, cycle, or use public transport.</p>
+                    <div class="challenge-action-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" class="challenge-checkbox">
+                            <span class="checkmark"></span>
+                            Mark Completed
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Challenge 2 -->
+                <div class="challenge-card glass-panel animate-reveal delay-1" data-id="plastic-free">
+                    <div class="challenge-header">
+                        <div class="challenge-icon-box">🥤</div>
+                        <span class="challenge-points">+75 Pts</span>
+                    </div>
+                    <h4>Plastic-Free Week</h4>
+                    <p>Reject single-use plastic bags, cups, cutlery, and water bottles for 7 days. Use reusable alternatives.</p>
+                    <div class="challenge-action-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" class="challenge-checkbox">
+                            <span class="checkmark"></span>
+                            Mark Completed
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Challenge 3 -->
+                <div class="challenge-card glass-panel animate-reveal delay-2" data-id="energy-saver">
+                    <div class="challenge-header">
+                        <div class="challenge-icon-box">💡</div>
+                        <span class="challenge-points">+40 Pts</span>
+                    </div>
+                    <h4>Energy Saver Challenge</h4>
+                    <p>Unplug inactive electronics, switch to low-power settings, and keep unnecessary lights turned off for 3 days.</p>
+                    <div class="challenge-action-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" class="challenge-checkbox">
+                            <span class="checkmark"></span>
+                            Mark Completed
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Challenge 4 -->
+                <div class="challenge-card glass-panel animate-reveal delay-3" data-id="water-conserv">
+                    <div class="challenge-header">
+                        <div class="challenge-icon-box">💧</div>
+                        <span class="challenge-points">+60 Pts</span>
+                    </div>
+                    <h4>Water Conservation Challenge</h4>
+                    <p>Limit shower duration to under 5 minutes and turn off water while brushing teeth for a full week.</p>
+                    <div class="challenge-action-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" class="challenge-checkbox">
+                            <span class="checkmark"></span>
+                            Mark Completed
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Visualization -->
+    <section id="visualization" class="section visualization-section">
+        <div class="visualization-bg"></div>
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Real-World Equivalence</span>
+                <h2 class="section-title">Visualize Your Global Impact</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="visual-grid">
+                <div class="visual-card glass-panel animate-reveal">
+                    <div class="visual-illustration">
+                        <svg viewBox="0 0 100 100" class="offset-svg">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--primary-green)" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+                            <path d="M50 20c-5 10-15 15-15 25 0 8.3 6.7 15 15 15s15-6.7 15-15c0-10-10-15-15-25Z" fill="var(--primary-green)" opacity="0.3"></path>
+                            <!-- Minimal plant growth path -->
+                            <path d="M50 80V45M40 60c10-2 10-10 10-10M60 68c-10-2-10-10-10-10" stroke="var(--primary-green)" stroke-width="3" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <div class="visual-info">
+                        <h4 class="counter-label">Off-setting Tree Count</h4>
+                        <div class="counter-value"><span class="counter" id="visual-trees">0</span> trees</div>
+                        <p class="visual-desc">Number of fully grown trees required to offset your emissions over a full year.</p>
+                    </div>
+                </div>
+
+                <div class="visual-card glass-panel animate-reveal delay-1">
+                    <div class="visual-illustration">
+                        <svg viewBox="0 0 100 100" class="offset-svg">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent-color)" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+                            <!-- Light bulb SVG visual -->
+                            <path d="M50 25a20 20 0 0 0-15 33.3c3.4 4 5 9 5 13.7v3h20v-3c0-4.7 1.6-9.7 5-13.7A20 20 0 0 0 50 25Z" fill="var(--accent-color)" opacity="0.25"></path>
+                            <path d="M43 80h14M46 85h8" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <div class="visual-info">
+                        <h4 class="counter-label">Equivalent Homes Energy</h4>
+                        <div class="counter-value"><span class="counter" id="visual-homes">0</span> homes</div>
+                        <p class="visual-desc">Annual energy equivalent consumed by standard households matching your rating emission.</p>
+                    </div>
+                </div>
+
+                <div class="visual-card glass-panel animate-reveal delay-2">
+                    <div class="visual-illustration">
+                        <svg viewBox="0 0 100 100" class="offset-svg">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--secondary-green)" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+                            <!-- Car route icon -->
+                            <path d="M25 65h50M30 65c0-10 8-15 20-15s20 5 20 15" stroke="var(--secondary-green)" stroke-width="2.5" fill="none"></path>
+                            <circle cx="38" cy="65" r="5" fill="var(--secondary-green)"></circle>
+                            <circle cx="62" cy="65" r="5" fill="var(--secondary-green)"></circle>
+                        </svg>
+                    </div>
+                    <div class="visual-info">
+                        <h4 class="counter-label">Car Mileage Equivalent</h4>
+                        <div class="counter-value"><span class="counter" id="visual-miles">0</span>k km</div>
+                        <p class="visual-desc">Calculated vehicle distance driven by an average combustion engine car emitting equivalent CO₂.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Hub -->
+    <section id="education" class="section edu-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Knowledge Base</span>
+                <h2 class="section-title">Education Hub</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="edu-grid">
+                <!-- Card 1 -->
+                <div class="edu-card glass-panel animate-reveal">
+                    <div class="edu-card-preview">
+                        <div class="edu-icon">🌍</div>
+                        <h3>Climate Change</h3>
+                        <p>Discover the fundamentals of global warming, greenhouse gases, and the overall trajectory of our planet's climate system.</p>
+                        <button class="btn-text btn-expand"><a href="https://share.google/jXHVhhnovwqlYU21C">View Artical</a> <span>→</span></button>
+                    </div>
+                    <div class="edu-card-full">
+                        <p>Climate change refers to long-term shifts in temperatures and weather patterns. These shifts may be natural, but since the 1800s, human activities have been the main driver of climate change, primarily due to burning fossil fuels like coal, oil, and gas.</p>
+                        <p>Burning fossil fuels generates greenhouse gas emissions that act like a blanket wrapped around the Earth, trapping the sun’s heat and raising temperatures. Examples of greenhouse gas emissions that are causing climate change include carbon dioxide and methane. These come from using gasoline for driving a car or coal for heating a building, for example.</p>
+                        <button class="btn btn-secondary btn-collapse">Close</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="edu-card glass-panel animate-reveal delay-1">
+                    <div class="edu-card-preview">
+                        <div class="edu-icon">⚡</div>
+                        <h3>Renewable Energy</h3>
+                        <p>Understand solar, wind, hydro, and geothermal energy resources that supply clean power without warming the earth.</p>
+                        <button class="btn-text btn-expand">Read More <span>→</span></button>
+                    </div>
+                    <div class="edu-card-full">
+                        <p>Renewable energy is energy derived from natural sources that are replenished at a higher rate than they are consumed. Sunlight and wind, for example, are such sources. Renewable energy sources are plentiful and all around us.</p>
+                        <p>Fossil fuels, coal, oil, and gas, on the other hand, are non-renewable resources that take hundreds of millions of years to form. Fossil fuels produce large amounts of greenhouse gas emissions when burned. Moving to renewable energy is critical to addressing the climate crisis because renewables emit little to no greenhouse gases.</p>
+                        <button class="btn btn-secondary btn-collapse">Close</button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="edu-card glass-panel animate-reveal delay-2">
+                    <div class="edu-card-preview">
+                        <div class="edu-icon">♻️</div>
+                        <h3>Recycling & Circular Economy</h3>
+                        <p>How handling waste appropriately reduces manufacturing energy and prevents landfills from overflowing.</p>
+                        <button class="btn-text btn-expand">Read More <span>→</span></button>
+                    </div>
+                    <div class="edu-card-full">
+                        <p>A circular economy is a model of production and consumption, which involves sharing, leasing, reusing, repairing, refurbishing and recycling existing materials and products as long as possible. In this way, the life cycle of products is extended.</p>
+                        <p>In practice, it implies reducing waste to a minimum. When a product reaches the end of its life, its materials are kept within the economy wherever possible. These can be productively used again and again, thereby creating further value. This is in contrast to the traditional, linear economic model, which is based on a take-make-consume-throw away pattern.</p>
+                        <button class="btn btn-secondary btn-collapse">Close</button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="edu-card glass-panel animate-reveal delay-3">
+                    <div class="edu-card-preview">
+                        <div class="edu-icon">🌿</div>
+                        <h3>Sustainable Living</h3>
+                        <p>Practical adjustments in diet, travel habits, shopping, and home heating to achieve a low-impact life.</p>
+                        <button class="btn-text btn-expand">Read More <span>→</span></button>
+                    </div>
+                    <div class="edu-card-full">
+                        <p>Sustainable living describes a lifestyle that attempts to reduce an individual's or society's use of the Earth's natural resources, and one's personal resources. It is often called "earth harmony living" or "net-zero living".</p>
+                        <p>Practitioners of sustainable living often attempt to reduce their carbon footprint by altering methods of transportation, energy consumption, and/or diet. They aim to conduct their lives in ways that are consistent with sustainability, in natural balance and respectful of humanity's symbiotic relationship with the Earth.</p>
+                        <button class="btn btn-secondary btn-collapse">Close</button>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="edu-card glass-panel animate-reveal">
+                    <div class="edu-card-preview">
+                        <div class="edu-icon">📊</div>
+                        <h3>Carbon Footprint Basics</h3>
+                        <p>What is a carbon footprint, how is it measured, and why individual accountability is key to global sustainability goals.</p>
+                        <button class="btn-text btn-expand">Read More <span>→</span></button>
+                    </div>
+                    <div class="edu-card-full">
+                        <p>A carbon footprint is the total greenhouse gas emissions caused by an individual, event, organization, service, place or product, expressed as carbon dioxide equivalent (CO₂e). Greenhouse gases, including carbon dioxide and methane, can be emitted through the burning of fossil fuels, land clearance, and the production and consumption of food, manufactured goods, materials, wood, roads, buildings, transportation and other services.</p>
+                        <p>Understanding your footprint helps identify which activities contribute the most to global emissions. By measuring our personal footprints, we can make informed consumer choices and advocate for structural shifts in energy production and transport systems.</p>
+                        <button class="btn btn-secondary btn-collapse">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Purpose</span>
+                <h2 class="section-title">About CarbonWise</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-info-card glass-panel animate-reveal">
+                    <h3>Our Mission</h3>
+                    <p class="mission-text">"Empowering individuals to make environmentally responsible choices through awareness, education, and action."</p>
+                    <p>At CarbonWise, we believe that understanding your personal impact is the first crucial step toward addressing global climate challenges. Every action counts, and small, consistent efforts compound into significant global improvements.</p>
+                </div>
+
+                <div class="about-info-card glass-panel animate-reveal delay-1">
+                    <h3>Our Vision</h3>
+                    <p>To cultivate a global community of environmentally conscious citizens who proactively reduce emissions, champion renewable energy systems, and support circular economies to stabilize our biosphere for generations to come.</p>
+                </div>
+
+                <div class="about-info-card glass-panel animate-reveal delay-2">
+                    <h3>Core Goals & Benefits</h3>
+                    <ul class="about-goals-list">
+                        <li>
+                            <span class="goal-dot">🟢</span>
+                            <strong>Transparent Tracking:</strong> Real-time calculations using validated emission metrics.
+                        </li>
+                        <li>
+                            <span class="goal-dot">🟢</span>
+                            <strong>Actionable Recommendations:</strong> Clear steps you can take today to lower emissions.
+                        </li>
+                        <li>
+                            <span class="goal-dot">🟢</span>
+                            <strong>Gamified Challenges:</strong> Stay motivated using sustainability points and unlockable performance badges.
+                        </li>
+                        <li>
+                            <span class="goal-dot">🟢</span>
+                            <strong>100% Offline Capability:</strong> Privacy-focused client-side calculations that run anywhere, anytime.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Get In Touch</span>
+                <h2 class="section-title">Connect With Our Team</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-card glass-panel animate-reveal">
+                    <form id="contact-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group-half">
+                                <label for="contact-name">Full Name</label>
+                                <input type="text" id="contact-name" class="contact-input" placeholder="John Doe" required>
+                                <span class="error-msg" id="err-name">Please enter your name</span>
+                            </div>
+                            <div class="form-group-half">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" class="contact-input" placeholder="john@example.com" required>
+                                <span class="error-msg" id="err-email">Please enter a valid email</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="5" class="contact-input contact-textarea" placeholder="How can we help you or collaborate on green initiatives?" required></textarea>
+                            <span class="error-msg" id="err-message">Please write a message</span>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <span>Send Message</span>
+                            <svg class="send-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Success Animation Modal/Overlay -->
+                    <div class="form-success-overlay" id="success-overlay">
+                        <div class="success-content">
+                            <div class="success-icon-box">
+                                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3>Message Sent Successfully!</h3>
+                            <p>Thank you for reaching out. We will get back to you shortly. Let's build a greener future together.</p>
+                            <button type="button" class="btn btn-primary" id="btn-success-close">Dismiss</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#hero" class="logo">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                        <path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10A10 10 0 0 0 12 2z"/>
+                        <path d="M12 6a6 6 0 0 0-6 6c0 3.314 2.686 6 6 6s6-2.686 6-6a6 6 0 0 0-6-6z"/>
+                        <path d="M12 8v8"/>
+                        <path d="M8 12h8"/>
+                    </svg>
+                    <span>Carbon<span class="highlight">Wise</span></span>
+                </a>
+                <p class="footer-desc">A premium offline-capable carbon footprint calculator, tracking dashboard, and sustainability educational resources platform.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Github">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <a href="#calculator">Calculator</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#challenges">Challenges</a>
+                <a href="#education">Education</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <a href="#">Climate Data</a>
+                <a href="#">Emission Factors</a>
+                <a href="#">Community Hub</a>
+                <a href="#">Developer API</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Settings</a>
+                <a href="#">Security</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CarbonWise. Dedicated to planet earth. Made for Hackathons.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal Overlay -->
+    <div id="login-modal-overlay" class="login-modal-overlay">
+        <div class="login-modal-card glass-panel">
+            <button id="login-modal-close" class="login-modal-close" aria-label="Close modal">&times;</button>
+            <div class="login-modal-header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                        <path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10A10 10 0 0 0 12 2z"/>
+                        <path d="M12 6a6 6 0 0 0-6 6c0 3.314 2.686 6 6 6s6-2.686 6-6a6 6 0 0 0-6-6z"/>
+                        <path d="M12 8v8"/>
+                        <path d="M8 12h8"/>
+                    </svg>
+                    <span>Carbon<span class="highlight">Wise</span></span>
+                </div>
+                <h3>Welcome back, Green Warrior</h3>
+                <p class="login-subtitle">Sign in to save emissions data and challenges progress</p>
+                <div class="local-host-banner">
+                    <span>⚡ <strong>Local Host Mode:</strong> Verification bypassed. Click Login to proceed instantly.</span>
+                </div>
+            </div>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="login-email">Username or Email</label>
+                    <input type="text" id="login-email" class="form-input" placeholder="green_warrior@carbonwise.org" value="green_warrior@carbonwise.org" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-input" placeholder="••••••••" value="password123" required>
+                </div>
+                <div class="login-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="login-remember" checked>
+                        <span class="checkmark"></span>
+                        Remember Me
+                    </label>
+                    <a href="#" class="forgot-pwd" onclick="event.preventDefault(); alert('Verification is disabled on localhost. Just click log in.');">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" id="btn-login-submit">Log In</button>
+            </form>
+            
+            <div class="modal-footer-guest">
+                <p>Or continue as <a href="#" id="login-guest-btn">Guest User</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main Controller Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
